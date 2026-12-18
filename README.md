@@ -24,7 +24,7 @@
 6. [Menjalankan di Komputer Lokal](#6-menjalankan-di-komputer-lokal)
 7. [Environment Variables](#7-environment-variables)
 8. [Database](#8-database)
-9. [Login, Modul & Hak Akses](#9-login-modul--hak-akses) (termasuk [lupa password & ganti password profil MID](#94-lupa-password-scan-wajah--ganti-password-profil-mid))
+9. [Login, Modul & Hak Akses](#9-login-modul--hak-akses) (termasuk [lupa password & ganti password lewat profil](#94-lupa-password-scan-wajah--ganti-password-lewat-profil))
 10. [Script NPM & Pengujian](#10-script-npm--pengujian)
 11. [Integrasi API MID](#11-integrasi-api-mid)
 12. [CI GitHub Actions](#12-ci-github-actions)
@@ -52,7 +52,7 @@ Repository ini menggabungkan empat sistem angkatan menjadi **satu aplikasi Next.
 | **Human Resources** | HRMS (Human Resource Management System) | Andima-HRMS | HR → `/face-biometric-attendance`, lainnya → `/employees` |
 | **Finance** | CCR (Customer Credit Risk, Cost & Tax) | Andima-POS / Andima-CCR | Hanya manager FAT (`*-MGR`) dan Director of Finance (`DIR-FAT`). Semua masuk ke `/ccr/sales-overview` (Customer Credit Risk) |
 
-Alur pengguna: **`/login` → landing page (`/`) → kartu modul yang boleh dibuka** (lihat [bagian 9](#9-login-modul--hak-akses)). Pengguna yang lupa password bisa memakai tautan **Forgot password?** di halaman login untuk reset lewat scan wajah (lihat [9.4](#94-lupa-password-scan-wajah--ganti-password-profil-mid)). SMKI sudah dipisah menjadi aplikasi sendiri, jadi akun departemen IT tidak punya modul di web ini dan login-nya ditolak.
+Alur pengguna: **`/login` → landing page (`/`) → kartu modul yang boleh dibuka** (lihat [bagian 9](#9-login-modul--hak-akses)). Pengguna yang lupa password bisa memakai tautan **Forgot password?** di halaman login untuk reset lewat scan wajah (lihat [9.4](#94-lupa-password-scan-wajah--ganti-password-lewat-profil)). SMKI sudah dipisah menjadi aplikasi sendiri, jadi akun departemen IT tidak punya modul di web ini dan login-nya ditolak.
 
 ---
 
@@ -67,6 +67,8 @@ Alur pengguna: **`/login` → landing page (`/`) → kartu modul yang boleh dibu
 | **Manajemen Karyawan** | Direktori & profil pegawai, registrasi & presensi biometrik wajah, riwayat & koreksi presensi, presensi & produktivitas, feedback & reward, laporan & tiket karyawan, logout otomatis saat idle | `/employees`, `/biometric-enrollment`, `/face-biometric-attendance`, `/attendance`, `/attendance-productivity`, `/feedback-reward`, `/employee-report-ticket` |
 | **Performance & Training** | People Dashboard, Performance Review & scorecard, KPI bulanan & Daily KPI, Competency Gap, Development Requirement, Training Tracking (termasuk bulk), profil | `/dashboard`, `/performance`, `/kpi`, `/daily-kpi`, `/competency`, `/development`, `/training`, `/profile` |
 
+Nama/avatar di navbar HRMS (D1–D4) membuka **profil pengguna HRMS** (`/user-profile`), tempat pengguna bisa mengganti password (lihat [9.4](#94-lupa-password-scan-wajah--ganti-password-lewat-profil)). Halaman profil D4 lama (`/profile`) tetap ada tetapi tidak lagi ditautkan dari navbar.
+
 Satu lonceng notifikasi di navbar HRMS menggabungkan notifikasi tiket karyawan, Feedback & Reward, dan pengingat Performance & Training ([`components/notifications/`](components/notifications)).
 
 ### 2.2 MID (Management Information Dashboard)
@@ -77,7 +79,7 @@ Satu lonceng notifikasi di navbar HRMS menggabungkan notifikasi tiket karyawan, 
 | `/mid/dashboard/sales-performance` | Tren Sales & Cost Performance dan tabel outstanding payment |
 | `/mid/dashboard/issue-board` | Papan isu lintas modul dengan grafik prioritas, aging, departemen, dan jatuh tempo |
 | `/mid/dashboard/profile` | Profil pengguna MID (nama, departemen, posisi, email, nomor telepon), dibuka dari nama/avatar di header MID |
-| `/mid/dashboard/profile/update-password` | Ganti password dari profil MID (lihat [9.4](#94-lupa-password-scan-wajah--ganti-password-profil-mid)) |
+| `/mid/dashboard/profile/update-password` | Ganti password dari profil MID (lihat [9.4](#94-lupa-password-scan-wajah--ganti-password-lewat-profil)) |
 
 Data dibaca lewat `/api/mid/*` dengan cookie sesi. Terjemahan teks dinamis memakai **Azure Translator** (opsional, `/api/mid/translate`). Aktivitas pengguna dicatat ke tabel `b1_activity` lewat `/api/activity`, dan login harian dicatat ke `b3_log_login` (keduanya dibaca SMKI).
 
@@ -92,6 +94,7 @@ Tiga role CRM: **Manager of Customer Success**, **Sales Executive**, dan **Field
 | `/crm/field-agent` | Aplikasi Field Agent (tugas lapangan, foto kamera, unggah bukti) |
 | `/crm/company-list`, `/crm/meeting-schedule`, `/crm/record-conversation`, `/crm/task-of-field-agent`, `/crm/field-agent-management`, `/crm/field-agent-access` | Manajer & Sales Executive |
 | `/crm/need-backup` | Manajer (tiket permintaan backup) |
+| `/crm/profile`, `/crm/profile/update-password` | Semua role CRM: profil pengguna dan ganti password, dibuka dari nama/avatar di header CRM (lihat [9.4](#94-lupa-password-scan-wajah--ganti-password-lewat-profil)) |
 
 API CRM ada di `/api/crm/*` (customer, meeting, record conversation, tugas Field Agent, dashboard, ekspor).
 
@@ -104,6 +107,7 @@ API CRM ada di `/api/crm/*` (customer, meeting, record conversation, tugas Field
 | | `/ccr/customer-analytics` | Analitik per pelanggan, faktur, tren & catatan pembayaran |
 | | `/ccr/overdue-alert` | Pemantauan faktur jatuh tempo, log tindak lanjut, eskalasi ke MID |
 | | `/ccr/tax-tracing` | Tax Component Tracing |
+| **Profil** | `/ccr/profile`, `/ccr/profile/update-password` | Profil pengguna dan ganti password, dibuka dari nama/avatar di header CCR (lihat [9.4](#94-lupa-password-scan-wajah--ganti-password-lewat-profil)) |
 
 Halaman sisa Cost & Tax dari CCR lama (`/ccr/dashboard`, `/ccr/data-upload`, `/ccr/evidence`, `/ccr/validation`, `/ccr/export-report`) tidak dipakai di web gabungan. Filenya masih ada, tetapi [`next.config.ts`](next.config.ts) mengalihkan setiap akses ke `/ccr/sales-overview` di server, jadi halaman itu tidak pernah tampil. API `/api/ccr/v1/cost-tax/*` tetap dipakai oleh Tax Component Tracing.
 
@@ -461,15 +465,15 @@ UPDATE public.b2_register SET app_role = 'HR' WHERE lower(email) = 'nama@andima.
 
 Setelah itu logout lalu login lagi.
 
-### 9.4 Lupa password (scan wajah) & ganti password profil MID
+### 9.4 Lupa password (scan wajah) & ganti password lewat profil
 
-Ada tiga cara mengganti password, dan ketiganya memperbarui kolom `password` di **`b2_register` (Aiven)** dengan hash bcrypt (`crypt(..., gen_salt('bf'))`). Tidak ada yang dikirim ke Supabase.
+Ada tiga cara mengganti password, dan semuanya memperbarui kolom `password` di **`b2_register` (Aiven)** dengan hash bcrypt (`crypt(..., gen_salt('bf'))`). Tidak ada yang dikirim ke Supabase.
 
 | Cara | Halaman | Siapa | Syarat password baru |
 | --- | --- | --- | --- |
 | **Lupa password (scan wajah)** | `/forgot-password` (tautan *Forgot password?* di `/login`) | Semua akun `@andima.co.id` yang sudah registrasi wajah | 8–15 karakter, ada huruf, angka, dan karakter khusus; tidak boleh sama dengan password sekarang |
-| **Ganti password profil MID** | `/mid/dashboard/profile` → *Ganti Kata Sandi?* | Akun bermodul MID (sudah login) | Sama dengan di atas |
-| **Ganti password profil HRMS** | `/profile` (Performance & Training) | Akun HRMS (sudah login) | Minimal 10 karakter dan wajib memasukkan password saat ini ([`lib/db/auth.ts`](lib/db/auth.ts) `updatePassword`) |
+| **Ganti password lewat profil** (MID, HRMS, CRM, CCR) | Klik nama/avatar di header modul → profil → *Ganti Kata Sandi?* (`/mid/dashboard/profile`, `/user-profile`, `/crm/profile`, `/ccr/profile`) | Akun yang sudah login di modul itu | Sama dengan di atas |
+| **Ganti password profil D4 (lama)** | `/profile` (hanya lewat URL; tidak lagi ditautkan dari navbar) | Akun HRMS (sudah login) | Minimal 10 karakter dan wajib memasukkan password saat ini ([`lib/db/auth.ts`](lib/db/auth.ts) `updatePassword`) |
 
 **Alur lupa password (scan wajah)** — disalin dari PISD-B, desain dan pesan error sama:
 
@@ -486,12 +490,21 @@ Hal yang perlu diketahui:
 - **Bahasa EN/ID** mengikuti bahasa HRMS (cookie `andima-hrms-language`). Terjemahan semua teks dan pesan ada di [`app/forgot-password/i18n.tsx`](app/forgot-password/i18n.tsx).
 - **Tidak ada env tambahan.** Token verifikasi ditandatangani dengan `AUTH_SECRET` yang sudah ada.
 
-**Ganti password profil MID** — disalin dari Andima-MID (`/profile/update-password2`):
+**Ganti password lewat profil** — disalin dari Andima-MID (`/profile/update-password2`), tampilan & aturan sama di semua modul:
 
-- Nama/avatar di header MID membuka profil MID (`/mid/dashboard/profile`), bukan profil HRMS. Perubahan ini hanya di header MID ([`app/mid/dashboard/dashboard-shell.tsx`](app/mid/dashboard/dashboard-shell.tsx)).
-- Profil memakai sidebar dan header MID. Datanya dari `b2_register` + `d3_positions` + `d3_departments`, dan tidak bisa diubah kecuali password.
-- Form ganti password berisi *New Password* dan *Confirm Password* (tanpa password lama). Tombol **BACK** kembali ke profil MID, **CONFIRM** menyimpan. Kedua tombol nonaktif selama menyimpan dan setelah sukses.
-- Setelah sukses, pesan hijau tampil di atas tombol, lalu pengguna otomatis kembali ke profil MID setelah 3 detik. Sesi login tetap berlaku.
+| Modul | Klik nama/avatar di | Profil | Ganti password |
+| --- | --- | --- | --- |
+| MID | Header MID | `/mid/dashboard/profile` | `/mid/dashboard/profile/update-password` |
+| HRMS (D1–D4) | Navbar HRMS | `/user-profile` | `/user-profile/update-password` |
+| CRM | Header CRM | `/crm/profile` | `/crm/profile/update-password` |
+| CCR | Header CCR | `/ccr/profile` | `/ccr/profile/update-password` |
+
+- Profil memakai sidebar dan header modul masing-masing. Datanya dari `b2_register` + `d3_positions` + `d3_departments`, dan tidak bisa diubah kecuali password. Hover nama/avatar di header sama seperti MID (kecuali warna avatar CCR yang mengikuti gaya CCR).
+- Nama departemen & posisi tampil dalam bahasa Indonesia mengikuti terjemahan Andima-SMKI (mis. *Human Capital & Culture* → *Sumber Daya Manusia & Budaya*). Posisi *Director of Finance, Accounting & Digital Transformation* yang hanya ada di web gabungan diterjemahkan menjadi *Direktur Keuangan, Akuntansi & Transformasi Digital*.
+- Form ganti password berisi *New Password* dan *Confirm Password* (tanpa password lama). Tombol **BACK** kembali ke profil, **CONFIRM** menyimpan. Kedua tombol nonaktif selama menyimpan dan setelah sukses.
+- Setelah sukses, pesan hijau tampil di atas tombol, lalu pengguna otomatis kembali ke profil modulnya setelah 3 detik. Sesi login tetap berlaku.
+- Password baru berlaku untuk login semua modul, karena semua modul memakai akun `b2_register` yang sama.
+- `/user-profile` adalah halaman HRMS (wajib login + modul HRMS), sedangkan `/crm/profile` dan `/ccr/profile` mengikuti aturan akses CRM/CCR. Halaman profil D4 lama (`/profile`) tidak dihapus.
 - **Tidak ada batas ganti password 30 hari** seperti di Andima-MID, karena `b2_register` tidak punya kolom tanggal terakhir ganti password. Menambahkannya butuh kolom/tabel baru di Aiven dan persetujuan tim.
 
 | File | Isi |
@@ -501,6 +514,9 @@ Hal yang perlu diketahui:
 | [`app/mid/dashboard/profile/`](app/mid/dashboard/profile) | Halaman profil MID dan halaman ganti password |
 | [`modules/mid/components/profile/ProfileContent.tsx`](modules/mid/components/profile/ProfileContent.tsx) | Isi halaman profil MID |
 | [`app/api/mid/profile/route.ts`](app/api/mid/profile/route.ts), [`app/api/mid/profile-password/route.ts`](app/api/mid/profile-password/route.ts) | API data profil dan ganti password MID |
+| [`components/user-profile/`](components/user-profile) | Isi halaman profil & ganti password bersama untuk HRMS, CRM, dan CCR, serta teks EN/ID dan terjemahan departemen/posisi |
+| [`app/user-profile/`](app/user-profile), [`app/crm/profile/`](app/crm/profile), [`app/ccr/profile/`](app/ccr/profile) | Halaman profil & ganti password per modul (memanggil komponen bersama di atas) |
+| [`app/api/user-profile/route.ts`](app/api/user-profile/route.ts), [`app/api/user-profile/password/route.ts`](app/api/user-profile/password/route.ts) | API data profil dan ganti password untuk HRMS, CRM, dan CCR |
 
 ---
 
@@ -538,6 +554,7 @@ Untuk Performance & Training (workflow kedua): `npx eslint 'app/(d4)' app/api/d4
 | `GET /api/ccr/v1/mid/escalations`, `…/sales-overview/macro`, `…/sales-overview/trend`, `…/finance-overview`, `…/overdue-invoices` | sesi login akun Finance | Data CCR untuk MID (alias `/api/ccr/v1/integrations/mid/*`) |
 | `GET /api/mid/dashboard`, `/api/mid/issue-board` | sesi login akun MID | Data halaman dashboard MID |
 | `GET /api/mid/profile`, `POST /api/mid/profile-password` | sesi login akun MID (`Authorization: Bearer <token login>`) | Data profil MID dan ganti password dari profil MID (lihat 9.4) |
+| `GET /api/user-profile`, `POST /api/user-profile/password` | sesi login akun mana pun (`Authorization: Bearer <token login>`) | Data profil dan ganti password dari profil HRMS, CRM, dan CCR (lihat 9.4) |
 | `POST /api/password-reset` | tanpa login (dibatasi per IP) | Lupa password lewat scan wajah: `check-email`, `check-password`, `verify-face`, `complete` (lihat 9.4) |
 | `POST /api/activity`, `/api/login-log` | sesi login | Log aktivitas (`b1_activity`) dan log login (`b3_log_login`) yang dibaca SMKI |
 
