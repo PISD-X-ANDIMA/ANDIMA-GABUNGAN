@@ -133,7 +133,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return <div className="min-h-screen font-sans text-ink">
     <AppNavbar
       breadcrumbs={["HRMS", t("Performance & Training"), section]}
-      accountHref="/profile"
+      accountHref="/user-profile"
       accountLabel={t("My Profile")}
       actions={[
         ...(mode === "fixture" ? [<span key="preview" className="hidden rounded-full bg-warning-bg px-2.5 py-1 text-[11px] font-semibold text-warning md:inline">{t("Pratinjau · data contoh")}</span>] : []),

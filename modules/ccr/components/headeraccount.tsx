@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useAccount, accountLabel, type Account } from "@/modules/ccr/components/account-provider";
 import { useLanguage } from "@/modules/ccr/lib/i18n/LanguageContext";
 import { readJsonResponse } from "@/modules/ccr/lib/clientHttp";
@@ -92,21 +93,26 @@ export default function HeaderAccount() {
   }, [loaded]);
 
   return (
-    <div className="h-full px-2.5 sm:px-4 flex items-center gap-2.5 border-l border-[#E2E8F0]">
+    // Klik membuka profil pengguna CCR (bisa ganti kata sandi), hover seperti profil MID.
+    <Link
+      href="/ccr/profile"
+      aria-label={language === "id" ? "Profil pengguna" : "User profile"}
+      className="group h-full px-2.5 sm:px-4 flex items-center gap-2.5 border-l border-[#E2E8F0]"
+    >
       {/* User Icon Circle with Specified #DBEAFE Background */}
-      <div className="w-[32px] h-[32px] rounded-full bg-[#DBEAFE] border border-[#BFDBFE] flex items-center justify-center text-[#121B2E] font-semibold text-[12px] shrink-0 select-none">
+      <div className="w-[32px] h-[32px] rounded-full bg-[#DBEAFE] border border-[#BFDBFE] flex items-center justify-center text-[#121B2E] font-semibold text-[12px] shrink-0 select-none transition-colors group-hover:bg-[#BFDBFE]">
         {account.initials}
       </div>
 
       {/* User Name & Role Stack */}
       <div className="hidden sm:flex flex-col leading-tight min-w-0 text-left">
-        <span className="max-w-36 truncate text-[12px] font-bold text-[#121B2E] tracking-[-0.01em]">
+        <span className="max-w-36 truncate text-[12px] font-bold text-[#121B2E] tracking-[-0.01em] transition-colors group-hover:text-[#1565d8]">
           {account.name}
         </span>
-        <span className="max-w-36 truncate text-[10.5px] font-normal text-[#64748B] mt-0.5">
+        <span className="max-w-36 truncate text-[10.5px] font-normal text-[#64748B] mt-0.5 transition-colors group-hover:text-slate-600">
           {loaded ? accountLabel(loaded, "CCR User", language) : account.role}
         </span>
       </div>
-    </div>
+    </Link>
   );
 }

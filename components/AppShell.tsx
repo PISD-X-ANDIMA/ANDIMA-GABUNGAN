@@ -45,6 +45,8 @@ const APP_ROUTE_PREFIXES = [
   "/attendance-productivity",
   "/employee-report-ticket",
   "/feedback-reward",
+  // Profil pengguna HRMS + ganti kata sandi (gaya profil MID)
+  "/user-profile",
 ];
 
 // Layout bergaya Andima CRM week9 (components/dashboard/DashboardShell.tsx):
