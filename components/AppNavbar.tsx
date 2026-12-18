@@ -17,12 +17,12 @@ type AppNavbarProps = {
   breadcrumbs: ReactNode[];
   /** Kontrol tambahan sebelum toggle bahasa (jarang dipakai). */
   actions?: ReactNode[];
-  /** Bila diisi, chip akun menjadi tautan (mis. D4: ke halaman profil untuk ganti password). */
+  /** Tujuan klik chip akun. Bawaan: profil pengguna HRMS (/user-profile, gaya profil MID, bisa ganti password). */
   accountHref?: string;
   accountLabel?: string;
 };
 
-export default function AppNavbar({ breadcrumbs, actions: extraActions = [], accountHref, accountLabel }: AppNavbarProps) {
+export default function AppNavbar({ breadcrumbs, actions: extraActions = [], accountHref = "/user-profile", accountLabel }: AppNavbarProps) {
   const actions = [...extraActions, <LanguageToggle key="lang" />, <NotificationBell key="bell" />];
   const { toggleSidebar } = useSidebar();
   const current = breadcrumbs[breadcrumbs.length - 1];
@@ -71,7 +71,7 @@ export default function AppNavbar({ breadcrumbs, actions: extraActions = [], acc
         ))}
         <div className="hidden h-5 w-px bg-slate-200 sm:block" aria-hidden="true" />
         {accountHref ? (
-          <Link href={accountHref} aria-label={accountLabel} title={accountLabel} className="-mx-1.5 rounded-lg px-1.5 py-1 transition-colors hover:bg-slate-100">
+          <Link href={accountHref} aria-label={accountLabel} title={accountLabel} className="group rounded-lg px-2 py-1.5 no-underline focus-visible:outline-2 focus-visible:outline-[#1565d8]">
             <HeaderAccount />
           </Link>
         ) : (

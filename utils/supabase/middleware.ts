@@ -44,6 +44,8 @@ const protectedPathPrefixes = [
   "/attendance-productivity",
   "/employee-report-ticket",
   "/feedback-reward",
+  // Profil pengguna HRMS + ganti kata sandi (gaya profil MID), dibuka dari klik profil di navbar HRMS
+  "/user-profile",
 ];
 
 /** Halaman modul lain (bukan HRMS) yang tetap wajib login; aksesnya dicek di layout modul masing-masing. */

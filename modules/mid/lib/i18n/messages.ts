@@ -73,6 +73,7 @@ const pairs: [string, string][] = [
   ['Sumber Daya Manusia', 'Human Resources'], ['Sumber Daya Manusia & Budaya', 'Human Capital & Culture'],
   ['Teknologi Informasi', 'Information Technology'], ['Keuangan, Akuntansi & Pajak', 'Finance, Accounting & Tax'],
   ['Komersial & Kesuksesan Pelanggan', 'Commercial & Customer Success'], ['Direktur', 'Director'],
+  ['Direktur Keuangan, Akuntansi & Transformasi Digital', 'Director of Finance, Accounting & Digital Transformation'],
   ['Keuangan', 'Finance'], ['Operasional', 'Operations'], ['Staf', 'Staff'], ['Manajemen', 'Management'],
   ['Aktif', 'Active'], ['Nonaktif', 'Inactive'], ['Nonaktif', 'Deactive'], ['Daring', 'Online'], ['Luring', 'Offline'],
   ['Alamat IP', 'IP ADDRESS'], ['Peramban', 'BROWSER'], ['Deskripsi', 'DESCRIPTION'], ['Tanggal & Waktu', 'DATE TIME'],

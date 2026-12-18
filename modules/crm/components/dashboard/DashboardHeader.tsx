@@ -2,6 +2,7 @@
 
 import { positionLabel } from "@/lib/position-label";
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
 import { supabase } from "@/modules/crm/lib/supabaseClient";
@@ -211,24 +212,28 @@ export function DashboardHeader({
         {/* Vertical divider */}
         <div className="hidden sm:block h-5 w-px bg-slate-200" aria-hidden="true" />
 
-        {/* User Profile */}
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        {/* User Profile: klik membuka profil pengguna CRM (bisa ganti kata sandi), hover sama seperti profil MID */}
+        <Link
+          href="/crm/profile"
+          aria-label={language === "id" ? "Profil pengguna" : "User profile"}
+          className="group flex items-center gap-2 sm:gap-2.5 rounded-lg px-2 py-1.5"
+        >
           <div
             aria-hidden="true"
             title={`${displayName} (${roleSubtitle})`}
-            className="flex size-[34px] shrink-0 items-center justify-center rounded-full bg-[#1565d8] text-[13px] font-bold text-white shadow-xs"
+            className="flex size-[34px] shrink-0 items-center justify-center rounded-full bg-[#1565d8] text-[13px] font-bold text-white shadow-xs transition-colors group-hover:bg-[#0f52b8]"
           >
             {initial}
           </div>
           <div className="hidden sm:flex flex-col text-left leading-tight">
-            <span className="max-w-[180px] truncate text-[13px] font-semibold text-slate-900 leading-tight">
+            <span className="max-w-[180px] truncate text-[13px] font-semibold text-slate-900 leading-tight transition-colors group-hover:text-[#1565d8]">
               {displayName}
             </span>
-            <span className="text-[11px] font-normal text-slate-400">
+            <span className="text-[11px] font-normal text-slate-400 transition-colors group-hover:text-slate-600">
               {roleSubtitle}
             </span>
           </div>
-        </div>
+        </Link>
       </div>
     </header>
   );
